@@ -12,8 +12,8 @@ const apiKey = process.env.DICO_KEY;
 
 if (!apiKey) {
   console.error(
-    "Set DICO_KEY first. Get a key in the console:\n" +
-      "  https://dicompute.ai/console#onboarding",
+    "Set DICO_KEY first. Sign in at https://dicompute.ai/login, create a key at\n" +
+      "https://dicompute.ai/settings/keys, and see https://dicompute.ai/docs/authentication",
   );
   process.exit(1);
 }
