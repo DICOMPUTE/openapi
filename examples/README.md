@@ -9,10 +9,10 @@ rather than hardcoding it.
 | [`python/quickstart.py`](python/quickstart.py) | `pip install openai && python quickstart.py` |
 | [`typescript/quickstart.ts`](typescript/quickstart.ts) | `npm i openai && npx tsx quickstart.ts` |
 
-All three read `DICO_KEY` from the environment. To get one, sign up in the console
-(<https://dicompute.ai/console#onboarding>: email, 6-digit code, accept the
-terms; the key is shown once). Scripted signup is a multi-step flow, see the
-[top-level README](../README.md).
+All three read `DICO_KEY` from the environment. To get one, sign in at
+[dicompute.ai/login](https://dicompute.ai/login), then create a key at
+[dicompute.ai/settings/keys](https://dicompute.ai/settings/keys) (shown once; see
+[Authentication](https://dicompute.ai/docs/authentication)):
 
 ```bash
 export DICO_KEY="sk-dico-..."
