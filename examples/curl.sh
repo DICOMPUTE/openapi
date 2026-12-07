@@ -13,10 +13,9 @@ curl -sS "$BASE/v1/pricing"
 
 if [ -z "${DICO_KEY:-}" ]; then
   echo
-  echo "Set DICO_KEY to run the authenticated calls. Get a key in the console:"
-  echo "  https://dicompute.ai/console#onboarding"
-  echo "(email, 6-digit code, accept terms; the key is shown once). Scripted"
-  echo "signup is a multi-step flow, see the README."
+  echo "Set DICO_KEY to run the authenticated calls. Sign in at https://dicompute.ai/login,"
+  echo "create a key at https://dicompute.ai/settings/keys, and see"
+  echo "https://dicompute.ai/docs/authentication."
   exit 0
 fi
 
