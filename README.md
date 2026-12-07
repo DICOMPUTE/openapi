@@ -1,12 +1,12 @@
 # DiCompute API — OpenAPI specification
 
 The machine-readable contract for the [DiCompute](https://dicompute.ai) inference
-API: one OpenAI-compatible endpoint over independent GPU operators, metered in
-micro-USD and settled on XDC.
+API: one OpenAI-compatible endpoint, metered in integer micro-USD. On-chain
+settlement on XDC is designed, not live.
 
 **Base URL:** `https://dicompute.ai/openai`
 
-[`openapi.json`](openapi.json) describes 188 operations across 151 paths (spec v1.16). Point Postman, Insomnia,
+[`openapi.json`](openapi.json) describes 369 operations across 289 paths (spec v1.114). Point Postman, Insomnia,
 Stoplight, or any OpenAPI code generator at it.
 
 ```bash
@@ -16,51 +16,32 @@ npx @redocly/cli preview-docs \
 
 ## Two minutes to a first call
 
-No password, no credit card. Signup needs a mailbox you control and acceptance
-of the current terms of service and privacy policy, and mints a key with real
-starting credit.
+No password and no credit card. Sign in once in the browser, accept the current
+terms, and create a key. The starting credit is real.
 
-**The console is the fast path:** open
-[dicompute.ai/console#onboarding](https://dicompute.ai/console#onboarding),
-enter your email, enter the 6-digit code it sends you, accept the terms, and
-your key is shown once.
-
-Scripting it is possible but is a three-step flow, not a single call. A bare
-`POST /api/signup` with only an email is refused with `400 invalid request`.
-
-```bash
-# 1. request a 6-digit code (sent to your inbox)
-curl -sS -X POST https://dicompute.ai/api/auth/email/send \
-  -H 'content-type: application/json' \
-  -d '{"email":"you@example.com"}'
-
-# 2. mint the key: the code, plus the current terms/privacy versions
-#    (the console form fills these in for you)
-curl -sS -X POST https://dicompute.ai/api/signup \
-  -H 'content-type: application/json' \
-  -d '{"email":"you@example.com","code":"123456","acceptedTosVersion":"<current>","acceptedPrivacyVersion":"<current>"}'
-# => {"apiKey":"sk-dico-...","account":"signup-...","startingBalanceUusd":100000}
-```
-
-> If step 1 answers `503 email_delivery_unconfigured` (email
-> sign-in is not available on the deployment), use the console or wallet sign-in instead. A bot
-> check may also apply to scripted calls; the console handles it for you.
-
-> The key is shown **exactly once**. If you lose it, the console's
-> Settings -> Keys "Lost your API key" flow mints one replacement (it does not
-> re-show the old secret). `startingBalanceUusd` is micro-USD: 100,000 uUSD = $0.10.
+1. Open [dicompute.ai/login](https://dicompute.ai/login) and sign in with any option the page offers.
+2. Open [dicompute.ai/settings/keys](https://dicompute.ai/settings/keys) and create a key.
+3. The key (`sk-dico-...`) is shown **exactly once**. Copy it now. See
+   [Authentication](https://dicompute.ai/docs/authentication) for the full flow,
+   including the scripted signup where a deployment offers it.
 
 ```bash
 export DICO_KEY="sk-dico-..."
 
+# Resolve a model id from the live catalog (no key needed).
+curl -sS https://dicompute.ai/openai/v1/models
+
 curl -sS -N https://dicompute.ai/openai/v1/chat/completions \
   -H "authorization: Bearer $DICO_KEY" \
   -H 'content-type: application/json' \
-  -d '{"model":"qwen2.5-3b-instruct","stream":true,
+  -d '{"model":"<id from /v1/models>","stream":true,
        "messages":[{"role":"user","content":"say OK"}]}'
 ```
 
-Runnable versions in [`examples/`](examples) — curl, Python, and TypeScript.
+> `/api/signup` is console-mediated and is **not** a bare `curl`; an email-only
+> body is rejected with `400`. Use the browser flow above.
+
+Runnable versions in [`examples/`](examples) -- curl, Python, and TypeScript.
 
 ## Already using another SDK?
 
