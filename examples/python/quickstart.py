@@ -13,8 +13,8 @@ BASE_URL = os.environ.get("DICO_BASE_URL", "https://dicompute.ai/openai/v1")
 api_key = os.environ.get("DICO_KEY")
 if not api_key:
     raise SystemExit(
-        "Set DICO_KEY first. Get a key in the console:\n"
-        "  https://dicompute.ai/console#onboarding"
+        "Set DICO_KEY first. Sign in at https://dicompute.ai/login, create a key at\n"
+        "https://dicompute.ai/settings/keys, and see https://dicompute.ai/docs/authentication"
     )
 
 client = OpenAI(base_url=BASE_URL, api_key=api_key)
